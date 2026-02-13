@@ -1,0 +1,49 @@
+import 'package:ai_business_analyst/ui/scope_page/grid_gallery.dart';
+import 'package:flutter/material.dart';
+
+final List<IconData> icons = [
+  Icons.abc,
+  Icons.back_hand,
+  Icons.cabin,
+  Icons.dangerous,
+  Icons.earbuds,
+  Icons.face,
+  Icons.gamepad,
+  Icons.h_plus_mobiledata,
+  Icons.image,
+];
+
+class GridGalleryExample extends StatefulWidget {
+  const GridGalleryExample({Key? key}) : super(key: key);
+
+  @override
+  State<GridGalleryExample> createState() => _GridGalleryExampleState();
+}
+
+class _GridGalleryExampleState extends State<GridGalleryExample> {
+  final List<Widget> galleries = List.generate(
+    9,
+    (index) => IconButton(
+      onPressed: () {},
+      icon: Icon(icons[index]),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Scope of Work '),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Center(
+          child: DecoratedBox(
+            decoration: BoxDecoration(border: Border.all()),
+            child: GridGallery(galleries: galleries),
+          ),
+        ),
+      ),
+    );
+  }
+}
